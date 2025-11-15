@@ -1,0 +1,105 @@
+
+:root {
+    /* Color Palette */
+    --color-primary: #007bff;      /* NovaTech Blue */
+    --color-secondary: #0056b3;    /* Darker Blue for Hover */
+    --color-background: #f8f9fa;   /* Light Gray Background */
+    --color-surface: #ffffff;      /* White Cards/Containers */
+    --color-text-dark: #212529;    /* Main Text */
+    --color-text-light: #ffffff;   /* Text on Dark Backgrounds */
+    --color-border: #ced4da;       /* Input/Divider Borders */
+    --color-focus: #28a745;        /* Accessibility Focus Green */
+
+    /* Typography */
+    --font-family: 'Montserrat', sans-serif;
+    --font-size-base: 16px;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+
+    /* Borders & Shadows */
+    --border-radius-sm: 4px;
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
+}
+
+/* Box-sizing for easy layout calculation */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background);
+    min-height: 100vh;
+    display: grid;
+    /* Basic grid structure for sticky footer effect */
+    grid-template-rows: auto 1fr auto;
+}
+
+/* Accessibility: Visually hidden elements */
+.hidden-input, .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Accessibility: Skip-to-content link */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-focus);
+    color: var(--color-text-light);
+    padding: var(--spacing-sm);
+    z-index: 1000;
+    transition: top var(--transition-speed);
+}
+.skip-link:focus {
+    top: 0;
+}
+.site-header {
+    background-color: var(--color-surface);
+    color: var(--color-text-dark);
+    padding: var(--spacing-md) var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    padding: var(--spacing-sm) var(--spacing-xs);
+    border-bottom: 2px solid transparent;
+    transition: border-bottom var(--transition-speed), color var(--transition-speed);
+}
+
